@@ -32,5 +32,6 @@ Vagrant.configure("2") do |config|
   config.vm.define "ldap" do |ldap|
     ldap.vm.hostname = "ldap.enrique.test"
     ldap.vm.network "private_network", ip: "192.168.57.8"
+    ldap.vm.provision "shell", name: "slapd", path: "provision/ldap.sh"
   end
 end
