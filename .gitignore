@@ -1,0 +1,13 @@
+# Estado interno de Vagrant (claves SSH, ids de las VMs...)
+.vagrant/
+
+# Logs y temporales
+*.log
+*.tmp
+*~
+*.swp
+~$*
+
+# Configuracion real de Apache: lleva la contraseña de ldap-reader en claro.
+# En el repo solo se sube la plantilla ldap-auth.conf.example
+files/apache/ldap-auth.conf
