@@ -26,6 +26,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "negocio" do |negocio|
     negocio.vm.hostname = "negocio.enrique.test"
     negocio.vm.network "private_network", ip: "192.168.57.7"
+    negocio.vm.provision "shell", name: "apache-ldap", path: "provision/negocio.sh"
   end
 
   # Servidor LDAP
