@@ -19,6 +19,7 @@ Vagrant.configure("2") do |config|
   config.vm.define "dns" do |dns|
     dns.vm.hostname = "dns.enrique.test"
     dns.vm.network "private_network", ip: "192.168.57.5"
+    dns.vm.provision "shell", name: "bind9", path: "provision/dns.sh"
   end
 
   # Servidor de negocio (web)
