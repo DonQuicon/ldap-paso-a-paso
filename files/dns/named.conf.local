@@ -1,0 +1,13 @@
+// Zonas de la practica LDAP (enrique.test)
+
+// Zona directa
+zone "enrique.test" {
+    type master;
+    file "/etc/bind/db.enrique.test";
+};
+
+// Zona inversa de la red 192.168.57.0/24
+zone "57.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.57";
+};
