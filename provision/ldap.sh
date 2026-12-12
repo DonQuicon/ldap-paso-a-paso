@@ -25,3 +25,12 @@ apt-get install -y -q slapd ldap-utils
 # Debconf borra las contraseñas tras usarlas, asi que se vuelven a cargar.
 respuestas_slapd
 dpkg-reconfigure -f noninteractive slapd
+
+# Carga del DIT. El orden importa: primero las OUs y despues lo que cuelga de ellas.
+for f in unidades_organizativas grupos usuarios ldap-reader; do
+  ldapadd -x -D "cn=admin,dc=enrique,dc=test" -w ldap \
+    -f /vagrant/files/ldif/$f.ldif || echo "AVISO: no se pudo cargar $f.ldif"
+done
+
+# Arbol completo para comprobar en la salida de vagrant
+ldapsearch -Q -LLL -Y EXTERNAL -H ldapi:/// -b "dc=enrique,dc=test" dn
