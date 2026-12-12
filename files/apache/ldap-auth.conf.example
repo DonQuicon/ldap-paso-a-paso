@@ -1,0 +1,18 @@
+# Solo para pruebas
+# Plantilla de /etc/apache2/conf-available/ldap-auth.conf
+# Copiar como files/apache/ldap-auth.conf y cambiar CAMBIAR_POR_LA_CLAVE
+# por la contraseña de ldap-reader. Ese fichero esta en .gitignore.
+<Location "/privado">
+    AuthType Basic
+    AuthName "Acceso LDAP"
+    AuthBasicProvider ldap
+    # servidor / base de busqueda ? atributo ? alcance ? filtro
+    AuthLDAPURL "ldap://192.168.57.8:389/ou=Usuarios,dc=enrique,dc=test?uid?sub?(objectClass=inetOrgPerson)"
+    # Cuenta de servicio con la que Apache busca el DN del usuario
+    AuthLDAPBindDN "cn=ldap-reader,dc=enrique,dc=test"
+    AuthLDAPBindPassword "CAMBIAR_POR_LA_CLAVE"
+    # La pertenencia al grupo se mira en memberUid (texto, no DN)
+    AuthLDAPGroupAttribute memberUid
+    AuthLDAPGroupAttributeIsDN off
+    Require ldap-group cn=webusers,ou=Grupos,dc=enrique,dc=test
+</Location>
